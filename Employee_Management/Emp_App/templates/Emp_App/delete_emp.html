@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>DELETE EMPLOYEE</title>
+{% endblock %}
+
+{% block content %}
+<div class="container" style="background-color: #e88f73; padding: 30px;">
+    <h1 style="text-align: center;"><u>Delete Employee Details</u></h1>
+    <form method="post">
+        {% csrf_token %}
+        <h2 style="text-align: center; padding-top: 20px;">Are you really want to delete the {{obj.emp_id}} record</h2>
+        <h3 style="text-align: center; padding-top: 20px;">{{obj.first_name}} {{obj.last_name}}</h3>
+        <button type="submit" class="btn btn-outline-dark col-5">DELETE EMPLOYEE</button>
+        <a href="{% url 'Display_Employee' %}"><button type="button" class="btn btn-outline-dark col-5 float-end">CANCEL EMPLOYEE</button></a>
+    </form>
+</div>
+{% endblock %}
