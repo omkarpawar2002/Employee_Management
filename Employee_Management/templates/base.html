@@ -27,9 +27,17 @@
                     </li>
                 </ul>
                 <form class="d-flex" role="search">
-                    <button class="btn btn-outline-dark me-2" type="submit">LOG IN</button>
-                    <button class="btn btn-outline-dark me-2" type="submit">LOG OUT</button>
-                    <button class="btn btn-outline-dark me-2" type="submit">SIGN UP</button>
+                    {% if user.is_authenticated %}
+                    <span
+                        style="margin-top: 4px; margin-right: 23px; font-weight: bolder; font-size: 19px; text-decoration: underline;">{{user.username}}</span>
+                    <a href="{% url 'Sign_Out' %}"><button class="btn btn-outline-dark me-2" type="button">LOG
+                            OUT</button></a>
+                    {% else %}
+                    <a href="{% url 'Sign_In' %}"><button class="btn btn-outline-dark me-2" type="button">LOG
+                            IN</button></a>
+                    <a href="{% url 'Sign_Up' %}"><button class="btn btn-outline-dark me-2" type="button">SIGN
+                            UP</button></a>
+                    {% endif %}
                 </form>
             </div>
         </div>

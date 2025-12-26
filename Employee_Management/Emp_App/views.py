@@ -2,8 +2,9 @@ from django.shortcuts import render,redirect
 from .forms import EmployeeForm
 from django.http import HttpResponse
 from .models import Employee
+from django.contrib.auth.decorators import login_required
 
-# Create your views here.
+@login_required(login_url='Sign_In')
 def add_employee(request):
     form = EmployeeForm()
     if(request.method == 'POST'):
@@ -15,6 +16,7 @@ def add_employee(request):
     context = {'form':form}
     return render(request,template_name,context)
 
+@login_required(login_url='Sign_In')
 def display_employee(request):
     objs = Employee.objects.all()
     template_name = 'Emp_App/display_emp.html'
